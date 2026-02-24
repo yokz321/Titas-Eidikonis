@@ -5,25 +5,26 @@
   </head>
   <body>
     <div id="content"></div>
-
+    <button onclick="processNumbers(15, 25, 5)">Suskaiciuoti (Mygtukas)</button>
     <script>
-      function calculateSum(num1, num2, num3) {
-        const result = num1 + num2 + num3
-        alert(result)
-      }
-      calculateSum(5, 10, 15)
+      function processNumbers(num1, num2, num3) {
+        const sumResult = num1 + num2 + num3
+        const displayArea = document.getElementById("content")
+        alert("The sum is: " + sumResult)
 
-      function displaySumInDiv(num1, num2, num3) {
-        const sum = num1 + num2 + num3
-        const contentDiv = document.getElementById("conent")
         if (num3 > 10) {
-          contentDiv.innerHTML =
+          displayArea.innerHTML =
             '<span style="color:red">The entered number is too large</span>'
+          return
+        }
+
+        if (num1 > 10 && num2 > 20 && num3 < 90) {
+          displayArea.innerHTML = "All conditions met. The sum is: " + sumResult
         } else {
-          contentDiv.innerHTML = "Suma: " + sum
+          displayArea.innerHTML =
+            "At least one number does not meet the requirements."
         }
       }
-      displaySumInDiv(5, 10, 15)
     </script>
   </body>
 </html>

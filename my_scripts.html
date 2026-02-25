@@ -4,9 +4,31 @@
     <title>Practicum 4</title>
   </head>
   <body>
+    <h1 id="title" onclick="changeTitle()" style="cursor:pointer">Pigiu prekiu parduotuve</h1>
     <div id="content"></div>
     <button onclick="processNumbers(15, 25, 5)">Suskaiciuoti (Mygtukas)</button>
+    <br><br>
+    <hr>
+    <div id="arrayContent"></div>
+    <button onclick="processArray()">Filter Even Numbers</button>
+    <br><br>
+    <hr>
+    <div id="namesContent"></div>
+    <button onclick="handleNames()">Apdoroti vardus</button>
     <script>
+      function handleNames() {
+        const names = ["Jonas", "Andrius", "Karolis", "Mantas", "Gediminas"];
+        const namesDiv = document.getElementById("namesContent");
+        const longNames = names.filter(name => name.length > 5);
+        const searchName = "Andrius";
+        const index = names.indexOf(searchName);
+        namesDiv.innerHTML = "Vardai turintys > 5 raides: " + longNames.join(", ") + "<br>Vardo '" + searchName + "' indeksas masyve yra: " + index;
+      }
+      function changeTitle() {
+        const title = document.getElementById("title");
+        title.innerHTML = "Parduotuves pavadinimas pakeistas!";
+        alert("Do not click on the title. Author: Titas Eidikonis");
+      }
       function processNumbers(num1, num2, num3) {
         const sumResult = num1 + num2 + num3
         const displayArea = document.getElementById("content")
@@ -15,16 +37,24 @@
         if (num3 > 10) {
           displayArea.innerHTML =
             '<span style="color:red">The entered number is too large</span>'
-          return
+          return;
         }
 
         if (num1 > 10 && num2 > 20 && num3 < 90) {
           displayArea.innerHTML = "All conditions met. The sum is: " + sumResult
         } else {
           displayArea.innerHTML =
-            "At least one number does not meet the requirements."
+            "At least one number does not meet the requirements.";
         }
       }
+            function processArray() {
+              const myNumbers =[15, 22.5, 3, 8.12, 45, 60, 71, 12, 9, 100.5];
+              const displayDiv = document.getElementById("arrayContent");
+             const result = myNumbers
+             .filter(item => item < 3)
+             .map(item => item.toFixed(2));
+             displayDiv.innerHTML = "Numbers less than 3: " + result.join(",");
+            }
     </script>
   </body>
 </html>
